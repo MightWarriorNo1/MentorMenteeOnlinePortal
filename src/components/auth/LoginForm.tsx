@@ -19,7 +19,9 @@ const LoginForm: React.FC = () => {
 
     try {
       const success = await login(email, password);
-      if (!success) {
+      if (success) {
+        navigate('/dashboard');
+      } else {
         setError('Invalid credentials');
       }
     } catch (err) {
